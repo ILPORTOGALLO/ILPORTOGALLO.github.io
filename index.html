@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xu Chen's Homepage</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <style>
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #222222;
+      --text-light: #6c757d;
+      --accent-color: #52adc8;
+      --link-color: #2980b9;
+      --border-color: #e0e0e0;
+      --sidebar-bg: #f8f9fa;
+      --nav-bg: #ffffff;
+      --nav-shadow: 0 1px 5px rgba(0,0,0,0.1);
+      --card-bg: #f9f9f9;
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #1a1a2e;
+      --text-color: #e0e0e0;
+      --text-light: #a0a0a0;
+      --accent-color: #64ffda;
+      --link-color: #82b1ff;
+      --border-color: #333355;
+      --sidebar-bg: #16213e;
+      --nav-bg: #0f3460;
+      --nav-shadow: 0 1px 5px rgba(0,0,0,0.4);
+      --card-bg: #16213e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text-color);
+      background-color: var(--bg-color);
+      line-height: 1.7;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    a { color: var(--link-color); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ---- Navigation ---- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      box-shadow: var(--nav-shadow);
+      padding: 0 2rem;
+      transition: background 0.3s;
+    }
+    .navbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .navbar-brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-color);
+      white-space: nowrap;
+    }
+    .navbar-brand:hover { text-decoration: none; }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--text-color);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.3rem 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: var(--accent-color);
+      text-decoration: none;
+    }
+    #theme-toggle {
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--text-color);
+      font-size: 1.1rem;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-color);
+      cursor: pointer;
+    }
+
+    /* ---- Layout ---- */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    /* ---- Sidebar ---- */
+    .sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 72px;
+      align-self: flex-start;
+    }
+    .sidebar .avatar {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 1rem;
+      border: 3px solid var(--border-color);
+      background-color: var(--card-bg);
+    }
+    .avatar-placeholder {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      border: 3px solid var(--border-color);
+      background: linear-gradient(135deg, var(--accent-color), var(--link-color));
+      color: #fff;
+      font-size: 3.5rem;
+      font-weight: 700;
+    }
+    .sidebar .name {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .sidebar .bio {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+    .sidebar .info-list {
+      list-style: none;
+      font-size: 0.88rem;
+      margin-bottom: 0.8rem;
+    }
+    .sidebar .info-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .sidebar .info-list i {
+      width: 1.3rem;
+      text-align: center;
+      color: var(--text-light);
+    }
+    .sidebar .social-links {
+      list-style: none;
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.8rem;
+    }
+    .sidebar .social-links li { margin-bottom: 0.4rem; }
+    .sidebar .social-links a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+    }
+    .sidebar .social-links i {
+      width: 1.3rem;
+      text-align: center;
+    }
+
+    /* ---- Main Content ---- */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+    }
+    .main-content p {
+      text-align: justify;
+      margin-bottom: 1rem;
+    }
+
+    h1.section-title {
+      font-size: 1.6rem;
+      margin: 2rem 0 1rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 2px solid var(--accent-color);
+    }
+    h2.sub-title {
+      font-size: 1.2rem;
+      margin: 1.5rem 0 0.8rem;
+      color: var(--text-color);
+    }
+    .cv-link {
+      font-weight: 700;
+      color: var(--accent-color);
+    }
+
+    /* ---- News ---- */
+    .news-list { list-style: none; }
+    .news-list li {
+      margin-bottom: 0.5rem;
+      padding-left: 5.5em;
+      text-indent: -5.5em;
+    }
+    .news-date {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-color);
+      margin-right: 0.5rem;
+    }
+
+    /* ---- Education ---- */
+    .edu-list { list-style: none; }
+    .edu-list li {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 0.4rem;
+    }
+    .edu-list .year {
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+
+    /* ---- Publications ---- */
+    .pub-list { list-style: none; counter-reset: pub-counter; }
+    .pub-list li {
+      margin-bottom: 1rem;
+      padding-left: 2.5em;
+      text-indent: -2.5em;
+    }
+    .pub-number {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.88rem;
+      margin-right: 0.3rem;
+    }
+    .pub-highlight {
+      color: var(--accent-color);
+      font-weight: 700;
+    }
+
+    /* ---- Services ---- */
+    .service-list { padding-left: 1.5rem; }
+    .service-list li { margin-bottom: 0.3rem; }
+
+    /* ---- Awards ---- */
+    .awards-list { list-style: none; }
+    .awards-list li {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 0.4rem;
+    }
+    .awards-list .year {
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+
+    /* ---- Footer ---- */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+    footer .social-icons {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+    footer .social-icons a {
+      color: var(--text-light);
+      font-size: 1.2rem;
+      transition: color 0.2s;
+    }
+    footer .social-icons a:hover { color: var(--accent-color); }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 768px) {
+      .container { flex-direction: column; padding: 1rem; }
+      .sidebar {
+        position: static;
+        width: 100%;
+        text-align: center;
+      }
+      .nav-links { display: none; flex-direction: column; gap: 0; }
+      .nav-links.open {
+        display: flex;
+        position: absolute;
+        top: 56px;
+        left: 0;
+        right: 0;
+        background: var(--nav-bg);
+        box-shadow: var(--nav-shadow);
+        padding: 1rem;
+      }
+      .hamburger { display: block; }
+      .edu-list li, .awards-list li { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a class="navbar-brand" href="#">Xu Chen's Homepage</a>
+    <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#news">News</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li>
+        <button id="theme-toggle" title="Toggle dark mode">
+          <i class="fas fa-sun"></i>
+        </button>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="avatar-placeholder">XC</div>
+    <div class="name">Xu Chen</div>
+    <div class="bio">Ph.D. Candidate</div>
+
+    <ul class="info-list">
+      <li><i class="fas fa-location-dot"></i> Your City, Country</li>
+      <li><i class="fas fa-building-columns"></i> Your University</li>
+    </ul>
+
+    <ul class="social-links">
+      <li><a href="mailto:xuchen@example.com"><i class="fas fa-envelope"></i> Email</a></li>
+      <li><a href="https://scholar.google.com/" target="_blank"><i class="ai ai-google-scholar"></i> Google Scholar</a></li>
+      <li><a href="https://orcid.org/" target="_blank"><i class="ai ai-orcid"></i> ORCID</a></li>
+      <li><a href="https://www.researchgate.net/" target="_blank"><i class="fab fa-researchgate"></i> ResearchGate</a></li>
+      <li><a href="https://github.com/" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+      <li><a href="https://www.zhihu.com/" target="_blank"><i class="fab fa-zhihu" style="color:#056de8;"></i> Zhihu</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <p>Hello :-)</p>
+
+    <p>
+      I am Xu Chen, a Ph.D. candidate at [Your University]. My research interests include
+      [your research field, e.g., signal processing, wireless communications, machine learning].
+      I received my B.S. degree from [University], and my M.S. degree from [University].
+    </p>
+
+    <p><a class="cv-link" href="#">Download Full CV</a></p>
+
+    <!-- News -->
+    <h1 class="section-title" id="news">News</h1>
+    <ul class="news-list">
+      <li><span class="news-date">[2026.04]</span> Welcome to my homepage!</li>
+      <li><span class="news-date">[2026.03]</span> One paper accepted by [Journal/Conference Name].</li>
+      <li><span class="news-date">[2026.01]</span> Started my Ph.D. journey at [University].</li>
+      <li><span class="news-date">[2025.06]</span> Received my M.S. degree from [University].</li>
+    </ul>
+
+    <!-- Education -->
+    <h1 class="section-title" id="education">Education</h1>
+    <ul class="edu-list">
+      <li>
+        <div>Ph.D. in [Your Major], [Your University]</div>
+        <div class="year">2024 &ndash; Present</div>
+      </li>
+      <li>
+        <div>M.S. in [Your Major], [Your University]</div>
+        <div class="year">2021 &ndash; 2024</div>
+      </li>
+      <li>
+        <div>B.S. in [Your Major], [Your University]</div>
+        <div class="year">2017 &ndash; 2021</div>
+      </li>
+    </ul>
+
+    <!-- Publications -->
+    <h1 class="section-title" id="publications">Publications</h1>
+
+    <h2 class="sub-title">Journals</h2>
+    <ol class="pub-list">
+      <li>
+        <span class="pub-number">[2]</span>
+        <strong>X. Chen</strong>, A. Coauthor, and B. Coauthor,
+        "Your Paper Title Here,"
+        <em>IEEE Trans. Wireless Commun.</em>, vol. XX, no. X, pp. XXX-XXX, 2026.
+        [<a href="#" target="_blank">Paper</a>]
+        [<a href="#" target="_blank">arXiv</a>]
+      </li>
+      <li>
+        <span class="pub-number">[1]</span>
+        <strong>X. Chen</strong>, C. Coauthor, and D. Coauthor,
+        "Another Paper Title,"
+        <em>IEEE J. Sel. Areas Commun.</em>, vol. XX, no. X, pp. XXX-XXX, 2025.
+        [<a href="#" target="_blank">Paper</a>]
+        [<a href="#" target="_blank"><span class="pub-highlight">Codes</span></a>]
+      </li>
+    </ol>
+
+    <h2 class="sub-title">Conferences</h2>
+    <ol class="pub-list">
+      <li>
+        <span class="pub-number">[2]</span>
+        <strong>X. Chen</strong>, E. Coauthor,
+        "Conference Paper Title,"
+        in <em>Proc. IEEE ICC</em>, City, Country, 2026.
+        [<a href="#" target="_blank">Paper</a>]
+      </li>
+      <li>
+        <span class="pub-number">[1]</span>
+        <strong>X. Chen</strong>, F. Coauthor, G. Coauthor,
+        "Another Conference Paper,"
+        in <em>Proc. IEEE Globecom</em>, City, Country, 2025.
+        [<a href="#" target="_blank">arXiv</a>]
+        [<a href="#" target="_blank"><span class="pub-highlight">Codes</span></a>]
+      </li>
+    </ol>
+
+    <!-- Services -->
+    <h1 class="section-title" id="services">Services</h1>
+
+    <h2 class="sub-title">Academic</h2>
+    <ul class="service-list">
+      <li><strong>Peer Reviewer</strong>, IEEE Transactions on Wireless Communications</li>
+      <li><strong>Peer Reviewer</strong>, IEEE Communications Letters</li>
+    </ul>
+
+    <h2 class="sub-title">Teaching</h2>
+    <ul class="service-list">
+      <li><strong>Teaching Assistant</strong>
+        <ul>
+          <li>Course Name, [University] &mdash; 2026 Spring</li>
+          <li>Course Name, [University] &mdash; 2025 Fall</li>
+        </ul>
+      </li>
+    </ul>
+
+    <!-- Awards -->
+    <h1 class="section-title" id="awards">Awards and Honors</h1>
+    <ul class="awards-list">
+      <li>
+        <div>Outstanding Graduate Student Award</div>
+        <div class="year">2025</div>
+      </li>
+      <li>
+        <div>National Scholarship for Graduate Students</div>
+        <div class="year">2024</div>
+      </li>
+      <li>
+        <div>First-Class Academic Scholarship</div>
+        <div class="year">2023</div>
+      </li>
+      <li>
+        <div>Outstanding Bachelor Thesis Award</div>
+        <div class="year">2021</div>
+      </li>
+    </ul>
+
+  </main>
+</div>
+
+<!-- Footer -->
+<footer>
+  <ul class="social-icons">
+    <li><a href="https://github.com/" target="_blank" title="GitHub"><i class="fab fa-github"></i></a></li>
+    <li><a href="https://scholar.google.com/" target="_blank" title="Google Scholar"><i class="ai ai-google-scholar"></i></a></li>
+    <li><a href="https://orcid.org/" target="_blank" title="ORCID"><i class="ai ai-orcid"></i></a></li>
+    <li><a href="https://www.researchgate.net/" target="_blank" title="ResearchGate"><i class="fab fa-researchgate"></i></a></li>
+  </ul>
+  <p>&copy; 2026 Xu Chen. All rights reserved.</p>
+</footer>
+
+<script>
+  // Dark mode toggle
+  const toggle = document.getElementById('theme-toggle');
+  const icon = toggle.querySelector('i');
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    icon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+    localStorage.setItem('theme', theme);
+  }
+
+  // Init from localStorage or system preference
+  (function() {
+    const saved = localStorage.getItem('theme');
+    if (saved) { applyTheme(saved); return; }
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      applyTheme('dark');
+    }
+  })();
+
+  toggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelector('.nav-links').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
